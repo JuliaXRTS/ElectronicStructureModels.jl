@@ -11,6 +11,8 @@ begin
     end
 
     @safetestset "FormFactors" begin
+        import Pkg
+        Pkg.develop(path = "XDaveWrapper")
         include("ion_system/form_factor/PaulingSherman.jl")
     end
 end

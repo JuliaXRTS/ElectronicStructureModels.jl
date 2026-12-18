@@ -79,15 +79,15 @@ end
 @inline f20(x) = (1 - 2x^2) * f21(x)
 
 @inline f32(x) = ((1 - 3x^2) * (3 - x^2)) / (3 * (1 + x^2)^6)
-#@inline f31(x) = (1 - 4x^2) * f32(x) # differs from xdave
-@inline f31(x) = (1 - 6 * x^2 + 3 * x^4) * f32(x) # xdave variant
+@inline f31(x) = (1 - 4x^2) * f32(x) # differs from xdave
+#@inline f31(x) = (1 - 6 * x^2 + 3 * x^4) * f32(x) # xdave variant
 @inline f30(x) = (1 - 6x^2 + 3x^4) * f32(x)
 
 @inline f43(x) = ((1 - x^2) * (1 - 6x^2 + x^4)) / (1 + x^2)^8
 @inline f42(x) = (1 - 6x^2) * f43(x)
 @inline f41(x) = (1 - 10x^2 + 10x^4) * f43(x)
-#@inline f40(x) = (1 - 12x^2 + 18x^4 - 4x^6) * f43(x) # differs from xdave
-@inline f40(x) = (1 - 1.2 * x^2 + 18x^4 - 4x^6) * f43(x) # differs from xdave
+@inline f40(x) = (1 - 12x^2 + 18x^4 - 4x^6) * f43(x) # differs from xdave
+#@inline f40(x) = (1 - 1.2 * x^2 + 18x^4 - 4x^6) * f43(x) # differs from xdave
 
 
 @inline _hydrogenic_ff(s::Subshell{:s1s}, x) = f10(x)
