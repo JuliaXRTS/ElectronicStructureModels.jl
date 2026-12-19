@@ -11,8 +11,12 @@ begin
     end
 
     @safetestset "FormFactors" begin
-        import Pkg
-        Pkg.develop(path = "XDaveWrapper")
-        include("ion_system/form_factor/PaulingSherman.jl")
+
+        withenv("LD_LIBRARY_PATH" => nothing) do
+            # Your Pkg.develop / test invocation that triggers CondaPkg
+            import Pkg
+            Pkg.develop(path = "XDaveWrapper")
+            include("ion_system/form_factor/PaulingSherman.jl")
+        end
     end
 end
