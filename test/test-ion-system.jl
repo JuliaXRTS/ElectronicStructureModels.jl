@@ -12,6 +12,8 @@ begin
 
     @safetestset "FormFactors" begin
         if VERSION >= v"1.12"
+            import Pkg
+            Pkg.develop(path = "XDaveWrapper")
             include("ion_system/form_factor/PaulingSherman.jl")
         end
     end
