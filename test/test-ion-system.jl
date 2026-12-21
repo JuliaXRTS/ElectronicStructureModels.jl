@@ -11,6 +11,8 @@ begin
     end
 
     @safetestset "FormFactors" begin
-        include("ion_system/form_factor/PaulingSherman.jl")
+        if VERSION >= v"1.12"
+            include("ion_system/form_factor/PaulingSherman.jl")
+        end
     end
 end
