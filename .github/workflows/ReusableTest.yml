@@ -41,6 +41,7 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Install XDaveWrapper
         run: |
+          julia --project=test/XDaveWrapper -e 'using Pkg; Pkg.instantiate()'
           julia --project=@. -e '
             using Pkg
             Pkg.develop(PackageSpec(path="test/XDaveWrapper"))'
